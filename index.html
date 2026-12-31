@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>流剑道 · 流星蝴蝶剑.net 战绩查询小程序</title>
+<meta name="description" content="流剑道——国际首款3D武侠格斗游戏《流星蝴蝶剑.net》专属小程序，提供虚拟战绩查询、公告提示等内容浏览。">
+<meta name="theme-color" content="#f3eee4">
+<style>
+:root{
+  --paper:#f3eee4;
+  --sheet:#fffdf8;
+  --ink:#1c1612;
+  --mute:#6d5e50;
+  --line:rgba(28,22,18,.12);
+  --cinnabar:#c44536;
+  --gold:#8d6b32;
+  --mist:#e7f0f6;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+  --kai:"KaiTi","STKaiti","楷体",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse 70% 42% at 0% -10%, rgba(196,69,54,.09), transparent 52%),
+    radial-gradient(ellipse 55% 36% at 100% 0%, rgba(166,132,70,.14), transparent 48%),
+    var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.75;
+  min-height:100vh;
+}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cinnabar);outline-offset:3px}
+::selection{background:#f0c7c1;color:var(--ink)}
+img{max-width:100%;display:block}
+
+.wrap{width:min(1080px,calc(100% - 40px));margin:0 auto}
+
+.hero{
+  display:grid;
+  grid-template-columns:auto 1fr 260px;
+  gap:36px;align-items:center;
+  padding:54px 0 18px;
+}
+.spine{
+  writing-mode:vertical-rl;
+  font-family:var(--kai);
+  letter-spacing:.42em;
+  color:var(--gold);
+  font-size:14px;
+  padding-top:8px;
+}
+.eyebrow{
+  font-size:14px;letter-spacing:.22em;color:var(--mute);margin-bottom:8px;
+}
+.eyebrow span{color:var(--cinnabar)}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(76px,11vw,128px);
+  font-weight:700;line-height:.92;letter-spacing:.06em;
+}
+.hero h1 em{font-style:normal;color:var(--cinnabar)}
+.quote{
+  margin-top:18px;
+  font-family:var(--kai);
+  font-size:clamp(20px,2.4vw,26px);
+  letter-spacing:.08em;
+  display:inline-block;
+  background:#f0c7c1;
+  line-height:1.45;
+  padding:2px 8px;
+}
+.lead{margin-top:14px;color:#3d332b;font-size:16px}
+.lead b{color:var(--cinnabar);font-weight:700}
+
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  margin-top:22px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.stats div{padding:14px 8px;text-align:center}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{
+  display:block;font-family:var(--serif);
+  font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:.04em;line-height:1.15;
+}
+.stats span{display:block;margin-top:4px;font-size:13px;letter-spacing:.12em;color:var(--mute)}
+
+.code{
+  background:transparent;
+  border:0;
+  padding:0;
+  text-align:center;
+  box-shadow:none;
+}
+.code img{width:100%;height:auto;background:transparent}
+.code p{margin-top:10px;font-size:13px;letter-spacing:.12em;color:var(--mute)}
+
+section{padding:16px 0 8px}
+.hero{padding:48px 0 8px}
+.sec-head{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 20px;margin-bottom:22px;
+}
+.sec-head h2{
+  font-family:var(--serif);font-size:26px;line-height:1.25;font-weight:700;letter-spacing:.08em;
+}
+.meta{
+  display:flex;flex-wrap:wrap;gap:2px 18px;
+  font-size:16px;color:var(--ink);font-weight:700;letter-spacing:.06em;
+  background:#f8e7c4;
+  border:1px solid rgba(141,107,50,.35);
+  padding:5px 14px;
+}
+.meta span{white-space:nowrap}
+.meta i{font-style:normal;color:var(--cinnabar);margin-right:6px}
+.meta time{color:var(--cinnabar);font-weight:700}
+.meta .ok{color:#2e8b57;font-weight:700}
+.meta .bad{color:var(--cinnabar);font-weight:700}
+
+.flags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
+.flags span{
+  border:1px dashed rgba(141,107,50,.7);
+  color:var(--gold);
+  padding:6px 12px;font-size:13px;letter-spacing:.06em;border-radius:999px;
+}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.rules article{
+  background:var(--sheet);border:1px solid var(--line);padding:12px 14px;
+}
+.rules h3{font-family:var(--serif);font-size:20px;margin-bottom:6px}
+.rules p{color:#3d332b}
+
+.post{
+  display:grid;grid-template-columns:1fr 180px;gap:28px;align-items:center;
+  background:#f8e7c4;
+  border:1px solid rgba(141,107,50,.28);
+  padding:14px 16px;
+}
+.post h3{font-family:var(--serif);font-size:28px;margin-bottom:8px}
+.post p{color:#3a2c18;font-size:15px}
+.mark-name{
+  display:inline-block;background:#241c16;color:#f6efe4;
+  padding:1px 8px;font-weight:700;
+}
+.at{color:var(--cinnabar);font-weight:700}
+.post p.warn{
+  margin-top:12px;color:#e02020;font-weight:700;font-size:16px;
+}
+.post img{width:180px;height:180px;object-fit:contain;background:#fff;padding:6px}
+
+.foot{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;
+  margin-top:56px;padding:22px 0 36px;
+  border-top:1px solid var(--line);
+  color:var(--mute);font-size:13px;
+}
+.foot b{
+  font-family:var(--serif);font-size:22px;letter-spacing:.2em;color:var(--ink);font-weight:700;
+}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--cinnabar)}
+
+@media (max-width:860px){
+  .wrap{width:min(1080px,calc(100% - 28px))}
+  .hero{
+    grid-template-columns:1fr;
+    gap:4px;
+    padding:24px 0 4px;
+  }
+  .spine{display:none}
+  .eyebrow{text-align:center}
+  .hero h1{font-size:clamp(56px,15vw,76px);text-align:center}
+  .quote{
+    display:block;width:fit-content;
+    margin:12px auto 0;font-size:20px;text-align:center;
+  }
+  .lead{margin-top:10px;font-size:15px}
+  .stats{margin-top:14px}
+  .stats div{padding:10px 4px}
+  .stats b{font-size:18px;letter-spacing:0}
+  .stats span{font-size:11px;letter-spacing:.02em}
+  .code{max-width:220px;margin:16px auto 0;justify-self:center}
+  .sec-head{margin-bottom:12px}
+  .flags{flex-direction:column;align-items:stretch;gap:8px}
+  .flags span{border-radius:12px;line-height:1.55;padding:8px 12px;text-wrap:pretty}
+  .mark-name{white-space:nowrap}
+  .rules,.post{grid-template-columns:1fr}
+  .rules{gap:10px}
+  .post{gap:14px;justify-items:start}
+  .post h3{font-size:24px}
+  .post img{width:148px;height:148px;justify-self:center}
+  .foot{margin-top:28px;padding-bottom:28px}
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="top">
+  <section class="hero">
+    <p class="spine">流星蝴蝶剑 ·  二〇〇二</p>
+    <div>
+      <p class="eyebrow"><span>流星蝴蝶剑.NET</span> · 专属小程序</p>
+      <h1>流<em>剑</em>道</h1>
+      <p class="quote">愿你走出半生，归来仍是少年</p>
+      <p class="lead">只为武侠格斗游戏<b>《流星蝴蝶剑.net》</b>服务——为<b>互动对战平台</b>的玩家提供<b>虚拟战绩查询</b>、 <b>文章阅读</b>、<b>公告提示</b>、<b>用户签到</b>等内容。无数侠客于刀光剑影间纵横驰骋，记录诸位侠士的每一场对决。</p>
+      <div class="stats">
+        <div><b>2000+</b><span>已收录战局</span></div>
+        <div><b>微信 · QQ</b><span>双端小程序</span></div>
+        <div><b>娱乐排行榜</b><span>娱乐性质统计</span></div>
+      </div>
+    </div>
+    <aside class="code">
+      <img src="ljdewm.png" alt="流剑道微信小程序码" width="300" height="300">
+      <p>微信扫码进入</p>
+    </aside>
+  </section>
+  <section id="submit">
+    <div class="sec-head">
+      <h2>收录流星战绩图</h2>
+      <p class="meta">
+        <span><i aria-hidden="true">◆</i>小程序更新日期：<time id="update-date">--</time></span>
+        <span><i aria-hidden="true">◆</i>小程序服务状态：<b id="service-status">检测中</b></span>
+      </p>
+    </div>
+    <div class="flags">
+      <span>9.07 / 1.07 版本均可收录，目前只收录神盾大厅的战绩</span>
+      <span>由于个人精力有限，且涉及诸多游戏因素，战绩统计并不完全，统计的准确性不作保证。仅供娱乐。</span>
+    </div>
+    <div class="rules">
+      <article>
+        <h3>暗杀 · 收录条件</h3>
+        <p>8V8 胜场 ≥ 16 场，或常规回合总数 ≥ 25</p>
+      </article>
+      <article>
+        <h3>死斗 · 收录条件</h3>
+        <p>22 / 33 / 44 / nn 胜场 ≥ 11 场</p>
+      </article>
+  
+    </div>
+    <aside class="post">
+      <div>
+        <h3>投稿方式</h3>
+        <p>将<b>战绩图片</b>发送至 <span class="mark-name">流星蝴蝶剑互动官方群</span> 或 <span class="mark-name">投稿微信群</span>，并 <span class="at">@拔剑行天下</span></p>
+        <p style="margin-top:8px">合例之作，收录入册，野榜留名，江湖有你。扫描二维码进入投稿群。</p>
+        <p class="warn">该二维码 7 天内（12 月 28 日前）有效</p>
+      </div>
+      <img src="wxqtg.png" alt="流星蝴蝶剑投稿二维码" width="180" height="180">
+    </aside>
+  </section>
+
+  <footer class="foot">
+    <b>流剑道</b>
+    <p>Copyright © 流星笔记 2012-2026<br>ICP备案号：<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备18020234号-2</a></p>
+  </footer>
+</main>
+<script>
+  (function () {
+    var dateEl = document.getElementById('update-date');
+    var statusEl = document.getElementById('service-status');
+
+    function setStatus(ok) {
+      statusEl.textContent = ok ? '正常' : '异常';
+      statusEl.className = ok ? 'ok' : 'bad';
+    }
+
+    fetch('/BDLX/admin/api.php?path=site_meta', { cache: 'no-store' })
+      .then(function (res) { return res.json(); })
+      .then(function (body) {
+        var data = body && body.data ? body.data : {};
+        var uploadDate = data.latest_upload_date ? String(data.latest_upload_date) : '';
+        dateEl.textContent = uploadDate || '暂无';
+        if (uploadDate) {
+          dateEl.setAttribute('datetime', uploadDate);
+        }
+        setStatus(!!(body && body.status === 'success' && data.service_ok));
+      })
+      .catch(function () {
+        dateEl.textContent = '--';
+        setStatus(false);
+      });
+  })();
+</script>
+</body>
+</html>
